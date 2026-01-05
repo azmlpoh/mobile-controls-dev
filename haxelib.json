@@ -2,18 +2,19 @@
     "name": "mobile-controls",
     "description": "a Mobile Control Library, built for simplicity.",
     "license": "MIT",
-    "releasenote": "https://lib.haxe.org/p/mobile-controls/1.0.0/changelog",
+    "releasenote": "First stable release",
     "contributors": [
-        "KralOyuncu2010x"
+        "ArkoseLabs"
     ],
     "version": "1.0.0",
-    "url": "https://github.com/KralOyuncu2010x/mobile-controls",
+    "url": "https://github.com/ArkoseLabsOfficial/mobile-controls",
     "classPath": "src",
     "tags": [
         "mobile",
         "android",
         "ios",
         "game",
+        "openfl",
         "flixel"
     ]
 }

@@ -47,8 +47,10 @@ class Main {
 
 import mobile.MobileControlManager;
 class PlayState extends FlxState {
+	public static var instance:PlayState;
 	var manager:MobileControlManager;
 	override function create() {
+		instance = this;
 		manager = new MobileControlManager(this);
 		/* MobilePad */
 		manager.addMobilePad('Test', 'Test');

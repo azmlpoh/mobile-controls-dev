@@ -23,7 +23,7 @@ Once this is done, go to your Project File, whether that be a build.hxml for Hax
 --library mobile-controls
 # this is optional and can be added if wanted to use File instead of Assets
 -D mobile_controls_file_support
-# this is optional too and can be added if wanted to use mobile controls on PCs
+# this is optional too and can be added if wanted to use mobile controls on PCs (do enable this for mobile device, this completely breaks the touch)
 -D mobile_controls_allow_mouse_clicks
 ```
 
@@ -32,5 +32,5 @@ Once this is done, go to your Project File, whether that be a build.hxml for Hax
 ```xml
 <haxelib name="mobile-controls"/>
 <haxedef name="mobile_controls_file_support"/>
-<haxedef name="mobile_controls_allow_mouse_clicks"/>
+<haxedef name="mobile_controls_allow_mouse_clicks" if="desktop"/>
 ```

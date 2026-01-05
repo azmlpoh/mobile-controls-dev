@@ -8,6 +8,7 @@ import openfl.utils.Assets;
 import sys.io.File;
 import sys.FileSystem;
 #end
+import mobile.Util;
 
 using StringTools;
 
@@ -37,68 +38,13 @@ class MobileConfig {
 			intNumber++;
 			switch (modes[intNumber]) {
 				case ACTION:
-					readDirectoryPart1(mobileFolderPath + i, actionModes, ACTION);
+					Util.setupMaps(mobileFolderPath + i, actionModes, ACTION);
 				case DPAD:
-					readDirectoryPart1(mobileFolderPath + i, dpadModes, DPAD);
+					Util.setupMaps(mobileFolderPath + i, dpadModes, DPAD);
 				case HITBOX:
-					readDirectoryPart1(mobileFolderPath + i, hitboxModes, HITBOX);
+					Util.setupMaps(mobileFolderPath + i, hitboxModes, HITBOX);
 			}
 		}
-	}
-
-	static function readDirectoryPart1(folder:String, map:Dynamic, mode:ButtonsModes)
-	{
-		folder = folder.contains(':') ? folder.split(':')[1] : folder;
-
-		#if mobile_controls_file_support if (FileSystem.exists(folder)) #end
-		for (file in readDirectoryPart2(folder))
-		{
-			if (Path.extension(file) == 'json')
-			{
-				file = Path.join([folder, Path.withoutDirectory(file)]);
-
-				var str:String;
-				#if mobile_controls_file_support
-				if (FileSystem.exists(file))
-					str = File.getContent(file);
-				else #end
-					str = Assets.getText(file);
-
-				if (mode == HITBOX) {
-					var json:CustomHitboxData = cast Json.parse(str);
-					var mapKey:String = Path.withoutDirectory(Path.withoutExtension(file));
-					map.set(mapKey, json);
-				}
-				else if (mode == ACTION || mode == DPAD) {
-					var json:MobileButtonsData = cast Json.parse(str);
-					var mapKey:String = Path.withoutDirectory(Path.withoutExtension(file));
-					map.set(mapKey, json);
-				}
-			}
-		}
-	}
-
-	static function readDirectoryPart2(directory:String):Array<String>
-	{
-		var dirs:Array<String> = [];
-
-		#if mobile_controls_file_support
-		return FileSystem.readDirectory(directory);
-		#else
-		var dirs:Array<String> = [];
-		for(dir in Assets.list().filter(folder -> folder.startsWith(directory)))
-		{
-			@:privateAccess
-			for(library in lime.utils.Assets.libraries.keys())
-			{
-				if(library != 'default' && Assets.exists('$library:$dir') && (!dirs.contains('$library:$dir') || !dirs.contains(dir)))
-					dirs.push('$library:$dir');
-				else if(Assets.exists(dir) && !dirs.contains(dir))
-					dirs.push(dir);
-			}
-		}
-		return dirs;
-		#end
 	}
 }
 
@@ -115,8 +61,8 @@ typedef CustomHitboxData =
 typedef HitboxData =
 {
 	button:String, // the button's name for checking pressed directly.
-	buttonIDs:Array<String>, // what Hitbox Button Iad should be used, If you're using a the library for PsychEngine 0.7 Versions, This is useful.
-	buttonUniqueID:Dynamic, // the button's special ID for button
+	buttonIDs:Array<String>, // what Hitbox Button IDs should be used.
+	buttonUniqueID:Dynamic, // the button's special ID for button, If you're using this library for PsychEngine Ports, This is useful.
 	x:Dynamic, // the button's X position on screen.
 	y:Dynamic, // the button's Y position on screen.
 	width:Dynamic, // the button's Width on screen.
@@ -128,8 +74,8 @@ typedef HitboxData =
 typedef ButtonsData =
 {
 	button:String, // the button's name for checking pressed directly.
-	buttonIDs:Array<String>, // what MobileButton Button Iad should be used, If you're using a the library for PsychEngine 0.7 Versions, This is useful.
-	buttonUniqueID:Dynamic, // the button's special ID for button
+	buttonIDs:Array<String>, // what MobileButton Button IDs should be used.
+	buttonUniqueID:Dynamic, // the button's special ID for button, If you're using this library for PsychEngine Ports, This is useful.
 	graphic:String, // the graphic of the button, usually can be located in the MobilePad xml.
 	x:Float, // the button's X position on screen.
 	y:Float, // the button's Y position on screen.
