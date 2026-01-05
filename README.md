@@ -16,7 +16,7 @@ a library made to make the process of adding a mobile controls way easier.
 
 Creating & Handling a mobile controls should be fairly easy and very much self-explanatory
 
-- NOTE: MobilePad & Hitbox Using the same base, so their handling is almost same
+- NOTE: MobilePad & Hitbox are using the same base, so their handling is almost same
 
 ```haxe
 // *
@@ -48,18 +48,23 @@ class Main {
 import mobile.MobileControlManager;
 class PlayState extends FlxState {
 	public static var instance:PlayState;
-	var manager:MobileControlManager;
-	override function create() {
+	public var manager:MobileControlManager;
+	public function new() {
+		super();
 		instance = this;
 		manager = new MobileControlManager(this);
-		/* MobilePad */
+	}
+	override function create() {
+		super.create();
+		/* MobilePad Setup */
 		manager.addMobilePad('Test', 'Test');
 		manager.addMobilePadCamera();
 
-		/* Hitbox */
+		/* Hitbox Setup */
 		manager.addHitbox('Test');
 		manager.addHitboxCamera();
 
+		/* JoyStick Setup */
 		function onJoystickMove(angle:Float, strength:Float, directionID:Float, directionName:String):Void
 		{
 			trace('angle:$angle');
@@ -68,18 +73,10 @@ class PlayState extends FlxState {
 			trace('directionName:$directionName');
 		}
 
-		/* JoyStick */
-		//With Texture
-		manager.addJoyStick(0, 0, 'JoyStick/joystick', onJoystickMove);
-		//Without Texture
-		manager.addJoyStick(0, 0, null, onJoystickMove);
-
+		// manager.addJoyStick(x, y, texture, callback);
+		manager.addJoyStick(0, 0, 'JoyStick/joystick', onJoystickMove); //Example With Texture (NOTE: texture and callback is optional)
 		manager.joyStick.scale.set(0.7, 0.7);
 		manager.addJoyStickCamera();
-
-		/* Old/Legacy JoyStick (Not recommend to use, can be removed later) */
-		manager.addLegacyJoyStick(0, 0, 0, 0.25, 0.7);
-		manager.addLegacyJoyStickCamera();
 	}
 	override function update(elapsed:Float) {
 		//with using buttonIDs
@@ -143,10 +140,10 @@ class Controls {
 	public function new() {}
 
 	public static var mobileBinds:Map<String, Dynamic> = [
-		'up'			=> 'mpad_up',
-		'left'			=> 'mpad_left',
-		'down'			=> 'mpad_down',
-		'right'			=> ['mpad_right', 'mpad_a']
+		'up'			=> ['mpad_up', 'mpad_w'],
+		'left'			=> ['mpad_left', 'mpad_a'],
+		'down'			=> ['mpad_down', 'mpad_s'],
+		'right'			=> ['mpad_right', 'mpad_d']
 	];
 
 	public function justPressed(keyName:String) {
@@ -162,7 +159,11 @@ class Controls {
 	}
 
 	public var requestedInstance(get, default):Dynamic;
-	public var mobileControls(get, never):Bool;
+	@:noCompletion
+	private function get_requestedInstance():Dynamic
+	{
+		return PlayState.instance;
+	}
 
 	private function joyStickPressed(key:String):Bool
 	{
@@ -216,12 +217,6 @@ class Controls {
 				return true;
 
 		return false;
-	}
-
-	@:noCompletion
-	private function get_requestedInstance():Dynamic
-	{
-		return PlayState.instance;
 	}
 }
 

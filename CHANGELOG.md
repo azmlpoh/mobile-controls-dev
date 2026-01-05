@@ -1,19 +1,15 @@
 # 1.0.0 (First Stable Release)
 
-- Mobile Control's variables changed (update to newest variables).
-- Added `overlapsUltraComplex()` to touch class.
-- Mobile Controls optimized a little bit.
-- JoyStick Issues Fixed (Specifically Camera Zoom Issue Fixed).
-- Added `mobile_controls_allow_mouse_clicks` for testing mobile controls on pc.
-
-# 0.2.0 (Cancelled Update)
-
-- Added ScreenUtil.
-- Added MobileControlManager.
-- Added Unique ID (for PsychEngine).
-- Improved JoyStick (Now uses the MobileButton).
-- TouchUtil & SwipeUtil Classes Removed (use `ScreenUtil.touch`, `ScreenUtil.swipe` instead).
+- **⚠︎ BREAKING CHANGE ⚠︎:** Updated and renamed several variables for consistency.
+- Added `ScreenUtil`.
+- Added `MobileControlManager`.
+- Added `Unique ID` (specifically for ID-based input systems in games like FNF).
+- Added `overlapsUltraComplex()` to the Touch class.
+- Added `mobile_controls_allow_mouse_clicks` flag for testing on PC.
+- Removed `TouchUtil` & `SwipeUtil` classes (migrated to `ScreenUtil.touch` and `ScreenUtil.swipe`).
+- **JoyStick Reworked:** Highly optimized core logic with a new fallback system.
+- General performance improvements.
 
 # 0.1.0 (First Release)
 
-- Initial Library
+- Initial Library Release.
