@@ -83,7 +83,7 @@ class PlayState extends FlxState {
 		if (manager.mobilePad.justPressed('A')) {
 			trace('hello from A');
 		}
-		//Alternative (buttonName special)
+		//alternative (buttonName special)
 		if (manager.mobilePad.getButton('buttonA').justPressed) {
 			trace('hello from buttonA');
 		}
@@ -92,7 +92,7 @@ class PlayState extends FlxState {
 		if (manager.hitbox.justPressed('up')) {
 			trace('hello from buttonUp');
 		}
-		//Alternative (buttonName special)
+		//alternative (buttonName special)
 		if (manager.hitbox.getButton('buttonUp').justPressed) {
 			trace('hello from buttonUp');
 		}
