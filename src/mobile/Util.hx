@@ -1,7 +1,14 @@
 package mobile;
 
+import haxe.Json;
+import haxe.io.Path;
 import flixel.util.FlxColor;
+import openfl.utils.Assets;
 import mobile.MobileConfig.ButtonsModes;
+#if sys
+import sys.io.File;
+import sys.FileSystem;
+#end
 
 using StringTools;
 class Util {

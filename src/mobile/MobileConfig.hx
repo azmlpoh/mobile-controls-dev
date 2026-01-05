@@ -1,13 +1,6 @@
 package mobile;
 
-import haxe.Json;
-import haxe.io.Path;
 import flixel.util.FlxSave;
-import openfl.utils.Assets;
-#if sys
-import sys.io.File;
-import sys.FileSystem;
-#end
 import mobile.Util;
 
 using StringTools;
@@ -26,7 +19,6 @@ class MobileConfig {
 	public static var mobileFolderPath:String = 'mobile/';
 
 	public static var save:FlxSave;
-
 	public static function init(saveName:String, savePath:String, mobilePath:String = 'mobile/', folders:Array<String>, modes:Array<ButtonsModes>)
 	{
 		save = new FlxSave();
