@@ -164,8 +164,13 @@ class TouchUtil {
 		if (instance != null)
 		{
 			var sprPos = spr.getScreenPosition(spr.camera);
+			#if (flixel < "5.9.0")
 			var touchX = instance.screenX;
 			var touchY = instance.screenY;
+			#else
+			var touchX = instance.viewX;
+			var touchY = instance.viewY;
+			#end
 			var overlap:Bool = (touchX >= sprPos.x && touchX <= sprPos.x + spr.frameWidth
 			&& touchY >= sprPos.y && touchY <= sprPos.y + spr.frameHeight);
 			if (overlap && instance.justPressed)
