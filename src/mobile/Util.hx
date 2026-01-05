@@ -4,7 +4,9 @@ import haxe.Json;
 import haxe.io.Path;
 import flixel.util.FlxColor;
 import openfl.utils.Assets;
-import mobile.MobileConfig.*;
+import mobile.MobileConfig.ButtonsModes;
+import mobile.MobileConfig.MobileButtonsData;
+import mobile.MobileConfig.CustomHitboxData;
 #if sys
 import sys.io.File;
 import sys.FileSystem;
