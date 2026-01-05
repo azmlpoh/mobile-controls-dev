@@ -1,6 +1,7 @@
 package mobile;
 
 import flixel.util.FlxColor;
+import mobile.MobileConfig.ButtonsModes;
 
 using StringTools;
 class Util {
