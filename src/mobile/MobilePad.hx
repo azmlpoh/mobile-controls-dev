@@ -65,16 +65,8 @@ class MobilePad extends MobileInputHandler {
 					var btnGraphic:String = buttonData.graphic;
 					var btnScale:Float = buttonData.scale;
 					var btnColor = buttonData.color;
-					var btnX:Float = 0;
-					var btnY:Float = 0;
-					if (buttonData.position != null) {
-						btnX = buttonData.position[0];
-						btnY = buttonData.position[1];
-					} else {
-						btnX = buttonData.x;
-						btnY = buttonData.y;
-						trace("'x': " + btnX + " and " + "'y: " + btnY + " is deprecated, use 'position':[" + btnX + ", " + btnY + "] instead");
-					}
+					var btnX:Float = buttonData.position[0];
+					var btnY:Float = buttonData.position[1];
 
 					var btnReturn:String = "NONE";
 					if (buttonData.returnKey != null) btnReturn = buttonData.returnKey;
@@ -97,16 +89,9 @@ class MobilePad extends MobileInputHandler {
 					var btnGraphic:String = buttonData.graphic;
 					var btnColor = buttonData.color;
 					var btnScale:Float = buttonData.scale;
-					var btnX:Float = 0;
-					var btnY:Float = 0;
-					if (buttonData.position != null) {
-						btnX = buttonData.position[0];
-						btnY = buttonData.position[1];
-					} else {
-						btnX = buttonData.x;
-						btnY = buttonData.y;
-						trace("'x': " + btnX + " and " + "'y: " + btnY + " is deprecated, use 'position':[" + btnX + ", " + btnY + "] instead");
-					}
+					var btnX:Float = buttonData.position[0];
+					var btnY:Float = buttonData.position[1];
+
 					var btnReturn:String = "NONE";
 					if (buttonData.returnKey != null) btnReturn = buttonData.returnKey;
 
