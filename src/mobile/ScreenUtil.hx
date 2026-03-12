@@ -253,7 +253,6 @@ class SwipeUtil {
 
 	@:noCompletion
 	private function get_DOWN():Bool {
-		// Aşağı: -135° ile -45° arası
 		return checkSwipe(-135, -45);
 	}
 

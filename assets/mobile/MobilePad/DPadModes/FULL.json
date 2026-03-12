@@ -4,37 +4,29 @@
       "button": "buttonUp",
       "buttonIDs": ["up"],
       "graphic": "up",
-      "x": -75,
-      "y": 260,
-      "color": "0xFF12FA05",
-      "scale": 0.7
+      "position": [-75, 260],
+      "color": "0xFF12FA05"
     },
     {
       "button": "buttonLeft",
       "buttonIDs": ["left"],
       "graphic": "left",
-      "x": -150,
-      "y": 340,
-      "color": "0xFFC24B99",
-      "scale": 0.7
+      "position": [-150, 340],
+      "color": "0xFFC24B99"
     },
     {
       "button": "buttonRight",
       "buttonIDs": ["right"],
       "graphic": "right",
-      "x": 0,
-      "y": 340,
-      "color": "0xFFF9393F",
-      "scale": 0.7
+      "position": [0, 340],
+      "color": "0xFFF9393F"
     },
     {
       "button": "buttonDown",
       "buttonIDs": ["down"],
       "graphic": "down",
-      "x": -75,
-      "y": 420,
-      "color": "0xFF00FFFF",
-      "scale": 0.7
+      "position": [-75, 420],
+      "color": "0xFF00FFFF"
     }
   ]
 }

@@ -4,9 +4,10 @@
     "license": "MIT",
     "releasenote": "First stable release - read changelog",
     "contributors": [
-        "ArkoseLabs"
+        "ArkoseLabs",
+        "KralOyuncu2010x"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "https://github.com/ArkoseLabsOfficial/mobile-controls",
     "classPath": "src",
     "dependencies": {

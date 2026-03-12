@@ -3,37 +3,33 @@
     {
       "button": "buttonLeft",
       "buttonIDs": ["left"],
-      "x": 0,
-      "y": 0,
-      "width": 320,
-      "height": 720,
+      "buttonUniqueID": 0,
+      "position": [0, 0],
+      "scale": [320, 720],
       "color": "0xFFC24B99"
     },
     {
       "button": "buttonDown",
       "buttonIDs": ["down"],
-      "x": 320,
-      "y": 0,
-      "width": 320,
-      "height": 720,
+      "buttonUniqueID": 0,
+      "position": [320, 0],
+      "scale": [320, 720],
       "color": "0xFF00FFFF"
     },
     {
       "button": "buttonUp",
       "buttonIDs": ["up"],
-      "x": 640,
-      "y": 0,
-      "width": 320,
-      "height": 720,
+      "buttonUniqueID": 0,
+      "position": [640, 0],
+      "scale": [320, 720],
       "color": "0xFF12FA05"
     },
     {
       "button": "buttonRight",
       "buttonIDs": ["right"],
-      "x": 960,
-      "y": 0,
-      "width": 320,
-      "height": 720,
+      "buttonUniqueID": 0,
+      "position": [960, 0],
+      "scale": [320, 720],
       "color": "0xFFF9393F"
     }
   ]

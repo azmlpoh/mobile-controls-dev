@@ -4,7 +4,7 @@ import haxe.Json;
 import haxe.io.Path;
 import flixel.util.FlxColor;
 import openfl.utils.Assets;
-import mobile.MobileConfig.ButtonsModes;
+import mobile.MobileConfig.ButtonModes;
 import mobile.MobileConfig.MobileButtonsData;
 import mobile.MobileConfig.CustomHitboxData;
 #if sys
@@ -25,7 +25,7 @@ class Util {
 		return colorNum != null ? colorNum : FlxColor.WHITE;
 	}
 
-	public static function setupMaps(folder:String, map:Dynamic, mode:ButtonsModes)
+	public static function setupMaps(folder:String, map:Dynamic, mode:ButtonModes)
 	{
 		folder = folder.contains(':') ? folder.split(':')[1] : folder;
 

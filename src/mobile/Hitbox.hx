@@ -11,8 +11,7 @@ import flixel.FlxCamera;
 /**
  * A zone with custom hint's (A hitbox).
  * It's really easy to customize the layout.
- *
- * @author ArkoseLabs
+ * @author ArkoseLabs && KralOyuncu 2010x
  */
 class Hitbox extends MobileInputHandler
 {
@@ -21,7 +20,6 @@ class Hitbox extends MobileInputHandler
 	public var instance:MobileInputHandler;
 	public var hintMap:Map<String, MobileButton> = [];
 	public var hints:Array<MobileButton> = [];
-	public var globalAlpha:Float = 0.7;
 
 	public function getButton(name:String):MobileButton
 		return hintMap.get(name);
@@ -36,14 +34,12 @@ class Hitbox extends MobileInputHandler
 	 * Create the zone.
 	 *
 	 * @param   Mode   The Hitbox mode. `Test` for example.
-	 * @param   GlobalAlpha   The alpha of hints. `0.7` for example.
 	 * @param   hintCreation   The hint creation.
 	 */
-	public function new(Mode:String = "NONE", globalAlpha:Float = 0.7, hintCreation:Bool = true):Void
+	public function new(Mode:String = "NONE", hintCreation:Bool = true):Void
 	{
 		instance = this;
 		super();
-		this.globalAlpha = globalAlpha;
 
 		if (hintCreation && Mode != "NONE")
 		{
@@ -55,11 +51,11 @@ class Hitbox extends MobileInputHandler
 				var buttonName:String = buttonData.button;
 				var buttonIDs:Array<String> = buttonData.buttonIDs;
 				var buttonUniqueID:Int = (buttonData.buttonUniqueID != null ? buttonData.buttonUniqueID : -1);
-				var buttonX:Float = buttonData.x;
-				var buttonY:Float = buttonData.y;
+				var buttonX:Float = buttonData.position[0];
+				var buttonY:Float = buttonData.position[1];
 
-				var buttonWidth:Int = buttonData.width;
-				var buttonHeight:Int = buttonData.height;
+				var buttonWidth:Int = buttonData.scale[0];
+				var buttonHeight:Int = buttonData.scale[1];
 
 				var buttonColor = buttonData.color;
 				var buttonReturn = buttonData.returnKey;
@@ -73,9 +69,9 @@ class Hitbox extends MobileInputHandler
 		instance = this;
 	}
 
-	public function addHint(name:String, IDs:Array<String>, uniqueID:Int, X:Float, Y:Float, Width:Int, Height:Int, Color:Int = 0xFFFFFF, ?returned:String)
+	public function addHint(name:String, IDs:Array<String>, uniqueID:Int, x:Float, y:Float, width:Int, height:Int, color:Int = 0xFFFFFF, ?returned:String)  
 	{
-		var hint = createHint(IDs, uniqueID, X, Y, Width, Height, Color, returned);
+		var hint = createHint(IDs, uniqueID, x, y, width, height, color, returned);
 		add(hint);
 		hintMap.set(name, hint);
 		hints.push(hint);
@@ -83,7 +79,6 @@ class Hitbox extends MobileInputHandler
 
 	private function createHintGraphic(Width:Int, Height:Int, Color:Int = 0xFFFFFF, ?isLane:Bool = false):BitmapData
 	{
-		var guh:Float = globalAlpha;
 		var shape:Shape = new Shape();
 		shape.graphics.beginFill(Color);
 		// Gradient (Example)
@@ -95,7 +90,7 @@ class Hitbox extends MobileInputHandler
 		if (isLane)
 			shape.graphics.beginFill(Color);
 		else
-			shape.graphics.beginGradientFill(RADIAL, [Color, FlxColor.TRANSPARENT], [guh, 0], [0, 255], null, null, null, 0.5);
+			shape.graphics.beginGradientFill(RADIAL, [Color, FlxColor.TRANSPARENT], [alpha, 0], [0, 255], null, null, null, 0.5);
 		shape.graphics.drawRect(3, 3, Width - 6, Height - 6);
 		shape.graphics.endFill();
 
@@ -118,8 +113,8 @@ class Hitbox extends MobileInputHandler
 		hint.onDown.callback = function()
 		{
 			onButtonDown.dispatch(hint, name, uniqueID);
-			if (hint.alpha != globalAlpha)
-				hint.alpha = globalAlpha;
+			if (hint.alpha != alpha)
+				hint.alpha = alpha;
 		}
 		hint.onOut.callback = hint.onUp.callback = function()
 		{

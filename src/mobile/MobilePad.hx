@@ -7,11 +7,11 @@ import openfl.display.BitmapData;
 import openfl.utils.Assets;
 import flixel.math.FlxPoint;
 import flixel.util.FlxColor;
+import mobile.MobileConfig.ButtonModes;
 
 /**
  * A modified FlxVirtualPad works with IDs.
  * It's really easy to customize the layout.
- *
  * @author ArkoseLabs
  */
 @:access(mobile.MobileButton)
@@ -42,12 +42,11 @@ class MobilePad extends MobileInputHandler {
 	/**
 	 * Create a virtual gamepad.
 	 *
-	 * @param   DPadMode   The D-Pad mode. `FULL` for example.
-	 * @param   ActionMode   The action buttons mode. `A_B_C` for example.
-	 * @param   GlobalAlpha   The alpha of buttons. `0.7` for example.
+	 * @param   DPadMode   The D-Pad mode. `"FULL"` for example.
+	 * @param   ActionMode   The action buttons mode. `"A_B_C"` for example.
 	 * @param   buttonCreation   The button creation.
 	 */
-	public function new(DPad:String = "NONE", Action:String = "NONE", globalAlpha:Float = 0.7, buttonCreation:Bool = true) {
+	public function new(DPad:String = "NONE", Action:String = "NONE", buttonCreation:Bool = true) {
 		super();
 
 		if (buttonCreation)
@@ -66,12 +65,21 @@ class MobilePad extends MobileInputHandler {
 					var btnGraphic:String = buttonData.graphic;
 					var btnScale:Float = buttonData.scale;
 					var btnColor = buttonData.color;
-					var btnX:Float = buttonData.x;
-					var btnY:Float = buttonData.y;
+					var btnX:Float = 0;
+					var btnY:Float = 0;
+					if (buttonData.position != null) {
+						btnX = buttonData.position[0];
+						btnY = buttonData.position[1];
+					} else {
+						btnX = buttonData.x;
+						btnY = buttonData.y;
+						trace("'x': " + btnX + " and " + "'y: " + btnY + " is deprecated, use 'position':[" + btnX + ", " + btnY + "] instead");
+					}
+
 					var btnReturn:String = "NONE";
 					if (buttonData.returnKey != null) btnReturn = buttonData.returnKey;
 
-					addButton(btnName, btnIDs, btnUniqueID, btnX, btnY, btnGraphic, btnScale, Util.colorFromString(btnColor), btnReturn, 'DPad');
+					addButton(btnName, btnIDs, btnUniqueID, btnX, btnY, btnGraphic, btnScale, Util.colorFromString(btnColor), btnReturn, DPAD);
 				}
 			}
 
@@ -89,24 +97,31 @@ class MobilePad extends MobileInputHandler {
 					var btnGraphic:String = buttonData.graphic;
 					var btnColor = buttonData.color;
 					var btnScale:Float = buttonData.scale;
-					var btnX:Float = buttonData.x;
-					var btnY:Float = buttonData.y;
+					var btnX:Float = 0;
+					var btnY:Float = 0;
+					if (buttonData.position != null) {
+						btnX = buttonData.position[0];
+						btnY = buttonData.position[1];
+					} else {
+						btnX = buttonData.x;
+						btnY = buttonData.y;
+						trace("'x': " + btnX + " and " + "'y: " + btnY + " is deprecated, use 'position':[" + btnX + ", " + btnY + "] instead");
+					}
 					var btnReturn:String = "NONE";
 					if (buttonData.returnKey != null) btnReturn = buttonData.returnKey;
 
-					addButton(btnName, btnIDs, btnUniqueID, btnX, btnY, btnGraphic, btnScale, Util.colorFromString(btnColor), btnReturn, 'Action');
+					addButton(btnName, btnIDs, btnUniqueID, btnX, btnY, btnGraphic, btnScale, Util.colorFromString(btnColor), btnReturn, ACTION);
 				}
 			}
 		}
 
 		scrollFactor.set();
 		updateTrackedButtons();
-		alpha = globalAlpha;
 
 		instance = this;
 	}
 
-	public function addButton(name:String, IDs:Array<String>, uniqueID:Int = -1, X:Float, Y:Float, Graphic:String, Scale:Float = 1.0, Color:Int = 0xFFFFFF, returned:String = "NONE", indexType:String = 'DPad') {
+	public function addButton(name:String, IDs:Array<String>, uniqueID:Int = -1, X:Float, Y:Float, Graphic:String, Scale:Float = 1.0, Color:Int = 0xFFFFFF, returned:String = "NONE", indexType:ButtonModes = DPAD) {
 		var button:MobileButton = createVirtualButton(X, Y, Graphic, Scale, Color, returned);
 		button.name = name;
 		button.uniqueID = uniqueID;
@@ -116,7 +131,7 @@ class MobilePad extends MobileInputHandler {
 
 		add(button);
 		buttonMap.set(name, button);
-		var groupIndex = (indexType.toUpperCase() == 'ACTION') ? 1 : 0;
+		var groupIndex = (indexType == DPAD) ? 0 : 1;
 		buttons[groupIndex].push(button);
 	}
 

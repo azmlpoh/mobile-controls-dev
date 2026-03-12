@@ -2,7 +2,7 @@ package mobile;
 
 import flixel.FlxG;
 import flixel.FlxSprite;
-import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
+import flixel.group.FlxSpriteGroup;
 import flixel.input.touch.FlxTouch;
 import flixel.math.FlxAngle;
 import flixel.math.FlxPoint;
@@ -24,7 +24,7 @@ using StringTools;
  * A Virtual Joystick component for mobile devices.
  * Processes touch input to provide directional vectors, angles, and movement strength.
  */
-class JoyStick extends FlxTypedSpriteGroup<FlxSprite>
+class JoyStick extends FlxSpriteGroup
 {
 	/** The movable inner part of the joystick. **/
 	public var thumb:FlxSprite;
@@ -68,13 +68,11 @@ class JoyStick extends FlxTypedSpriteGroup<FlxSprite>
 		super(x, y);
 		this.onMove = onMove;
 
-		// --- Base (Background) Setup ---
 		base = new MobileButton(0, 0);
 		if (graphic != null)
 			loadObjectGraphic(base, graphic, 'base');
 		else
 		{
-			// Create a default circular graphic if no asset is provided
 			var baseSize = 200;
 			base.makeGraphic(baseSize, baseSize, FlxColor.TRANSPARENT);
 			FlxSpriteUtil.drawCircle(base, baseSize / 2, baseSize / 2, baseSize / 2, 0xAA000000);
@@ -84,13 +82,11 @@ class JoyStick extends FlxTypedSpriteGroup<FlxSprite>
 
 		_radius = (Math.min(base.width, base.height) / 2);
 
-		// --- Thumb (Stick) Setup ---
 		thumb = new FlxSprite();
 		if (graphic != null)
 			loadObjectGraphic(thumb, graphic, 'thumb');
 		else
 		{
-			// Create a default white circle for the thumb stick
 			var thumbSize = Std.int(_radius * 0.5); 
 			thumb.makeGraphic(thumbSize, thumbSize, FlxColor.TRANSPARENT);
 			FlxSpriteUtil.drawCircle(thumb, thumbSize / 2, thumbSize / 2, thumbSize / 2, FlxColor.WHITE);
@@ -105,11 +101,9 @@ class JoyStick extends FlxTypedSpriteGroup<FlxSprite>
 		if (!graphic.startsWith(MobileConfig.mobileFolderPath))
 			graphic = MobileConfig.mobileFolderPath + graphic;
 
-		#if mobile_controls_file_support
-		var xmlAndPngExists:Bool = (FileSystem.exists('$graphic.xml') && FileSystem.exists('$graphic.png'));
-		if (xmlAndPngExists)
+		if (FileSystem.exists('$graphic.xml') && FileSystem.exists('$graphic.png'))
 			object.loadGraphic(FlxGraphic.fromFrame(FlxAtlasFrames.fromSparrow(BitmapData.fromFile('$graphic.png'), File.getContent('$graphic.xml')).getByName(img)));
-		else #end
+		else
 			object.loadGraphic(FlxGraphic.fromFrame(FlxAtlasFrames.fromSparrow(Assets.getBitmapData('$graphic.png'), Assets.getText('$graphic.xml')).getByName(img)));
 	}
 
@@ -122,7 +116,6 @@ class JoyStick extends FlxTypedSpriteGroup<FlxSprite>
 			_radius = (Math.min(base.width, base.height) / 2) * _lastScale;
 		}
 
-		// Attempt to capture a touch input if none is currently active
 		if (_activeTouch == null)
 		{
 			if (base.justPressed)
@@ -132,12 +125,10 @@ class JoyStick extends FlxTypedSpriteGroup<FlxSprite>
 			}
 		}
 
-		// Process the active touch input
 		if (_activeTouch != null)
 		{
 			if (_activeTouch.released)
 			{
-				// Reset state when the touch is lifted
 				_activeTouch = null;
 				direction = [0, 'NONE'];
 				if (autoRecenter) centerThumb();
@@ -145,7 +136,6 @@ class JoyStick extends FlxTypedSpriteGroup<FlxSprite>
 			}
 			else
 			{
-				// Handle movement logic based on current touch position
 				handleInputDrag(_activeTouch.getWorldPosition(camera));
 			}
 		}
@@ -162,14 +152,12 @@ class JoyStick extends FlxTypedSpriteGroup<FlxSprite>
 		var dx:Float = 0;
 		var dy:Float = 0;
 
-		// Apply directional axis constraints
 		if (_direction == 0 || _direction == 2) dx = inputPos.x - center.x;
 		if (_direction == 0 || _direction == 1) dy = inputPos.y - center.y;
 
 		var angleRad = Math.atan2(dy, dx);
 		var dist = Math.sqrt(dx * dx + dy * dy);
 
-		// Clamp the thumb within the joystick's radius
 		if (dist > _radius || (stickToBorder && dist != 0))
 			dist = _radius;
 
@@ -178,7 +166,6 @@ class JoyStick extends FlxTypedSpriteGroup<FlxSprite>
 
 		updateThumbPosition(newX, newY);
 
-		// Normalize strength (0-100) and convert angle to degrees (0-360)
 		var strength = (dist / _radius) * 100;
 		var protractorAngle = Math.atan2(-dy, dx) * FlxAngle.TO_DEG;
 		if (protractorAngle < 0) protractorAngle += 360;
@@ -213,7 +200,7 @@ class JoyStick extends FlxTypedSpriteGroup<FlxSprite>
 		return FlxPoint.get(base.x + base.width / 2, base.y + base.height / 2);
 	}
 
-	// --- Input State Helpers (Directional Checks) ---
+	/** Input State Helpers (Directional Checks) **/
 	public function pressed(?pos:String):Bool {
 		return (_activeTouch != null && (pos == null || Std.string(direction[1]).contains(pos.toUpperCase())));
 	}
@@ -243,13 +230,12 @@ class JoyStick extends FlxTypedSpriteGroup<FlxSprite>
 	 */
 	private function updateCurrentDirection(angle:Float, strength:Float):Void
 	{
-		if (strength < 10) // Deadzone threshold to ignore accidental jitters
+		if (strength < 10)
 		{
 			direction = [0, 'NONE'];
 			return;
 		}
 
-		// Divide 360 degrees into 8 slices of 45 degrees, with a 22.5 degree offset for centering
 		if (angle >= 112.5 && angle < 157.5) direction = [1, 'UP_LEFT'];
 		else if (angle >= 67.5 && angle < 112.5) direction = [2, 'UP'];
 		else if (angle >= 22.5 && angle < 67.5) direction = [3, 'UP_RIGHT'];

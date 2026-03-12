@@ -5,7 +5,7 @@ import mobile.Util;
 
 using StringTools;
 
-enum ButtonsModes
+enum ButtonModes
 {
 	ACTION;
 	DPAD;
@@ -19,22 +19,20 @@ class MobileConfig {
 	public static var mobileFolderPath:String = 'mobile/';
 
 	public static var save:FlxSave;
-	public static function init(saveName:String, savePath:String, mobilePath:String = 'mobile/', folders:Array<String>, modes:Array<ButtonsModes>)
+	public static function init(saveName:String, savePath:String, mobilePath:String = 'mobile/', folders:Array<Array<Dynamic>>)
 	{
 		save = new FlxSave();
 		save.bind(saveName, savePath);
 		if (mobilePath != null || mobilePath != '') mobileFolderPath = (mobilePath.endsWith('/') ? mobilePath : mobilePath + '/');
 
-		var intNumber:Int = -1;
-		for (i in folders) {
-			intNumber++;
-			switch (modes[intNumber]) {
+		for (folder in folders) {
+			switch (folder[1]) {
 				case ACTION:
-					Util.setupMaps(mobileFolderPath + i, actionModes, ACTION);
+					Util.setupMaps(mobileFolderPath + folder[0], actionModes, ACTION);
 				case DPAD:
-					Util.setupMaps(mobileFolderPath + i, dpadModes, DPAD);
+					Util.setupMaps(mobileFolderPath + folder[0], dpadModes, DPAD);
 				case HITBOX:
-					Util.setupMaps(mobileFolderPath + i, hitboxModes, HITBOX);
+					Util.setupMaps(mobileFolderPath + folder[0], hitboxModes, HITBOX);
 			}
 		}
 	}
@@ -54,11 +52,9 @@ typedef HitboxData =
 {
 	button:String, // the button's name for checking pressed directly.
 	buttonIDs:Array<String>, // what Hitbox Button IDs should be used.
-	buttonUniqueID:Dynamic, // the button's special ID for button, If you're using this library for PsychEngine Ports, This is useful.
-	x:Dynamic, // the button's X position on screen.
-	y:Dynamic, // the button's Y position on screen.
-	width:Dynamic, // the button's Width on screen.
-	height:Dynamic, // the button's Height on screen.
+	buttonUniqueID:Dynamic, // the button's special ID for button
+	position:Array<Float>, // the button's X/Y position on screen.
+	scale:Array<Int>, // the button's Width/Height on screen.
 	color:String, // the button color, default color is white.
 	returnKey:String // the button return, default return is nothing but If you're game using a lua scripting this will be useful.
 }
@@ -67,10 +63,9 @@ typedef ButtonsData =
 {
 	button:String, // the button's name for checking pressed directly.
 	buttonIDs:Array<String>, // what MobileButton Button IDs should be used.
-	buttonUniqueID:Dynamic, // the button's special ID for button, If you're using this library for PsychEngine Ports, This is useful.
+	buttonUniqueID:Dynamic, // the button's special ID for button
 	graphic:String, // the graphic of the button, usually can be located in the MobilePad xml.
-	x:Float, // the button's X position on screen.
-	y:Float, // the button's Y position on screen.
+	position:Array<Null<Float>>, // the button's X/Y position on screen.
 	color:String, // the button color, default color is white.
 	scale:Null<Float>, //the button scale, default scale is 1.
 	returnKey:String // the button return, default return is nothing but If you're game using a lua scripting this will be useful.

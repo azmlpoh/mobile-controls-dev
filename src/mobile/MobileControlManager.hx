@@ -7,41 +7,39 @@ import flixel.util.FlxDestroyUtil;
 import mobile.MobilePad;
 import mobile.Hitbox;
 import mobile.JoyStick;
+import flixel.FlxBasic;
+import flixel.group.FlxGroup; //fuck you FlxGroup.
 
 /**
  * A simple mobile manager for who doesn't want to create these manually
  * if you're making big projects or have a experience to how controls work, create the controls yourself
  */
-class MobileControlManager {
-	public var currentState:Dynamic;
-
-	public var mobilePad:MobilePad;
+class MobileControlManager extends FlxGroup {
 	public var mobilePadCam:FlxCamera;
+	public var mobilePad:MobilePad;
 	public var joyStickCam:FlxCamera;
 	public var joyStick:JoyStick;
-	public var legacyJoyStickCam:FlxCamera;
-	public var legacyJoyStick:JoyStickLegacy;
 	public var hitboxCam:FlxCamera;
 	public var hitbox:Hitbox;
 
-	public function new(state:Dynamic):Void
+	public function new():Void
 	{
-		this.currentState = state;
+		super();
 		trace("MobileControlManager initialized.");
 	}
 
-	public function addMobilePad(DPad:String, Action:String, ?Alpha:Float = 0.7, ?DisableCreation:Bool):Void
+	public function addMobilePad(DPad:String, Action:String):Void
 	{
 		if (mobilePad != null) removeMobilePad();
-		mobilePad = new MobilePad(DPad, Action, Alpha, DisableCreation);
-		currentState.add(mobilePad);
+		mobilePad = new MobilePad(DPad, Action);
+		add(mobilePad);
 	}
 
 	public function removeMobilePad():Void
 	{
 		if (mobilePad != null)
 		{
-			currentState.remove(mobilePad);
+			remove(mobilePad);
 			mobilePad = FlxDestroyUtil.destroy(mobilePad);
 		}
 
@@ -60,18 +58,18 @@ class MobileControlManager {
 		mobilePad.cameras = [mobilePadCam];
 	}
 
-	public function addHitbox(Mode:String, ?Alpha:Float = 0.7, ?DisableCreation:Bool = false):Void
+	public function addHitbox(Mode:String):Void
 	{
 		if (hitbox != null) removeHitbox();
-		hitbox = new Hitbox(Mode, Alpha, DisableCreation);
-		currentState.add(hitbox);
+		hitbox = new Hitbox(Mode);
+		add(hitbox);
 	}
 
 	public function removeHitbox():Void
 	{
 		if (hitbox != null)
 		{
-			currentState.remove(hitbox);
+			remove(hitbox);
 			hitbox = FlxDestroyUtil.destroy(hitbox);
 		}
 
@@ -94,14 +92,14 @@ class MobileControlManager {
 	{
 		if (joyStick != null) removeJoyStick();
 		joyStick = new JoyStick(x, y, graphic, onMove);
-		currentState.add(joyStick);
+		add(joyStick);
 	}
 
 	public function removeJoyStick():Void
 	{
 		if (joyStick != null)
 		{
-			currentState.remove(joyStick);
+			remove(joyStick);
 			joyStick = FlxDestroyUtil.destroy(joyStick);
 		}
 
@@ -119,39 +117,10 @@ class MobileControlManager {
 		joyStick.cameras = [joyStickCam];
 	}
 
-	public function addLegacyJoyStick(x:Float, y:Float, radius:Float = 0, ease:Float = 0.25, size:Float = 1):Void
-	{
-		if (legacyJoyStick != null) removeLegacyJoyStick();
-		legacyJoyStick = new JoyStickLegacy(x, y, radius, ease, size);
-		currentState.add(legacyJoyStick);
-	}
-
-	public function removeLegacyJoyStick():Void
-	{
-		if (legacyJoyStick != null)
-		{
-			currentState.remove(legacyJoyStick);
-			legacyJoyStick = FlxDestroyUtil.destroy(legacyJoyStick);
-		}
-
-		if(legacyJoyStickCam != null)
-		{
-			FlxG.cameras.remove(legacyJoyStickCam);
-			legacyJoyStickCam = FlxDestroyUtil.destroy(legacyJoyStickCam);
-		}
-	}
-
-	public function addLegacyJoyStickCamera():Void {
-		legacyJoyStickCam = new FlxCamera();
-		legacyJoyStickCam.bgColor.alpha = 0;
-		FlxG.cameras.add(legacyJoyStickCam, false);
-		legacyJoyStick.cameras = [legacyJoyStickCam];
-	}
-
-	public function destroy():Void {
+	override public function destroy():Void {
+		super.destroy();
 		removeMobilePad();
 		removeHitbox();
 		removeJoyStick();
-		removeLegacyJoyStick();
 	}
 }

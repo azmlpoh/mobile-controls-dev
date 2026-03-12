@@ -14,7 +14,6 @@ enum ButtonsStates
 /**
  * A handler for MobileButton.
  * If you don't know what are you doing, do not touch here.
- *
  * @author ArkoseLabs
  */
 class MobileInputHandler extends FlxTypedSpriteGroup<MobileButton>

@@ -6,8 +6,8 @@ a library made to make the process of adding a mobile controls way easier.
 
 ---
 
-- [Setup](docs/SETUP.md)
-- [Features](docs/FEATURES.md)
+- [Setup](https://github.com/ArkoseLabsOfficial/mobile-controls/blob/main/docs/SETUP.md)
+- [Features](https://github.com/ArkoseLabsOfficial/mobile-controls/blob/main/docs/FEATURES.md)
 - [Usage](#usage)
 
 ---
@@ -24,18 +24,15 @@ Creating & Handling a mobile controls should be fairly easy and very much self-e
 // *
 
 import mobile.MobileConfig;
+import mobile.MobileConfig.ButtonModes;
 
 class Main {
 	static function main():Void {
 		MobileConfig.init('MobileControls', 'ArkoseLabs/HaxeTale', 'mobile/',
 			[
-				'MobilePad/DPadModes',
-				'MobilePad/ActionModes',
-				'Hitbox/HitboxModes',
-			], [
-				DPAD,
-				ACTION,
-				HITBOX
+				['MobilePad/DPadModes', ButtonModes.DPAD],
+				['MobilePad/ActionModes', ButtonModes.ACTION],
+				['Hitbox/HitboxModes', ButtonModes.HITBOX]
 			]
 		);
 	}
@@ -52,10 +49,13 @@ class PlayState extends FlxState {
 	public function new() {
 		super();
 		instance = this;
-		manager = new MobileControlManager(this);
 	}
 	override function create() {
 		super.create();
+		/* Manager Setup */
+		manager = new MobileControlManager();
+		add(manager);
+
 		/* MobilePad Setup */
 		manager.addMobilePad('Test', 'Test');
 		manager.addMobilePadCamera();
