@@ -21,7 +21,7 @@ class MobileControlManager implements IFlxDestroyable {
 	public var hitbox:Hitbox;
 	public var curState:Dynamic;
 
-	public function new(?target:Dynamic):Void
+	public function new(target:Dynamic):Void
 	{
 		curState = target;
 		trace("MobileControlManager initialized.");

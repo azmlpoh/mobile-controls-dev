@@ -101,9 +101,11 @@ class JoyStick extends FlxSpriteGroup
 		if (!graphic.startsWith(MobileConfig.mobileFolderPath))
 			graphic = MobileConfig.mobileFolderPath + graphic;
 
-		if (FileSystem.exists('$graphic.xml') && FileSystem.exists('$graphic.png'))
+		#if mobile_controls_file_support
+		var xmlAndPngExists:Bool = (FileSystem.exists('$graphic.xml') && FileSystem.exists('$graphic.png'));
+		if (xmlAndPngExists)
 			object.loadGraphic(FlxGraphic.fromFrame(FlxAtlasFrames.fromSparrow(BitmapData.fromFile('$graphic.png'), File.getContent('$graphic.xml')).getByName(img)));
-		else
+		else #end
 			object.loadGraphic(FlxGraphic.fromFrame(FlxAtlasFrames.fromSparrow(Assets.getBitmapData('$graphic.png'), Assets.getText('$graphic.xml')).getByName(img)));
 	}
 
