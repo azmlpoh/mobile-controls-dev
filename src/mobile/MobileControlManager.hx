@@ -2,29 +2,28 @@ package mobile;
 
 import flixel.FlxCamera;
 import flixel.FlxG;
-import flixel.group.FlxGroup;
 import flixel.util.FlxDestroyUtil;
 import mobile.MobilePad;
 import mobile.Hitbox;
 import mobile.JoyStick;
 import flixel.FlxBasic;
-import flixel.group.FlxGroup; //fuck you FlxGroup.
 
 /**
  * A simple mobile manager for who doesn't want to create these manually
  * if you're making big projects or have a experience to how controls work, create the controls yourself
  */
-class MobileControlManager extends FlxGroup {
+class MobileControlManager implements IFlxDestroyable {
 	public var mobilePadCam:FlxCamera;
 	public var mobilePad:MobilePad;
 	public var joyStickCam:FlxCamera;
 	public var joyStick:JoyStick;
 	public var hitboxCam:FlxCamera;
 	public var hitbox:Hitbox;
+	public var curState:Dynamic;
 
-	public function new():Void
+	public function new(?target:Dynamic):Void
 	{
-		super();
+		curState = target;
 		trace("MobileControlManager initialized.");
 	}
 
@@ -32,14 +31,14 @@ class MobileControlManager extends FlxGroup {
 	{
 		if (mobilePad != null) removeMobilePad();
 		mobilePad = new MobilePad(DPad, Action);
-		add(mobilePad);
+		curState.add(mobilePad);
 	}
 
 	public function removeMobilePad():Void
 	{
 		if (mobilePad != null)
 		{
-			remove(mobilePad);
+			curState.remove(mobilePad);
 			mobilePad = FlxDestroyUtil.destroy(mobilePad);
 		}
 
@@ -62,14 +61,14 @@ class MobileControlManager extends FlxGroup {
 	{
 		if (hitbox != null) removeHitbox();
 		hitbox = new Hitbox(Mode);
-		add(hitbox);
+		curState.add(hitbox);
 	}
 
 	public function removeHitbox():Void
 	{
 		if (hitbox != null)
 		{
-			remove(hitbox);
+			curState.remove(hitbox);
 			hitbox = FlxDestroyUtil.destroy(hitbox);
 		}
 
@@ -92,14 +91,14 @@ class MobileControlManager extends FlxGroup {
 	{
 		if (joyStick != null) removeJoyStick();
 		joyStick = new JoyStick(x, y, graphic, onMove);
-		add(joyStick);
+		curState.add(joyStick);
 	}
 
 	public function removeJoyStick():Void
 	{
 		if (joyStick != null)
 		{
-			remove(joyStick);
+			curState.remove(joyStick);
 			joyStick = FlxDestroyUtil.destroy(joyStick);
 		}
 
@@ -117,8 +116,7 @@ class MobileControlManager extends FlxGroup {
 		joyStick.cameras = [joyStickCam];
 	}
 
-	override public function destroy():Void {
-		super.destroy();
+	public function destroy():Void {
 		removeMobilePad();
 		removeHitbox();
 		removeJoyStick();

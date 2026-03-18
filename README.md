@@ -49,12 +49,16 @@ class PlayState extends FlxState {
 	public function new() {
 		super();
 		instance = this;
+		/* Manager Setup */
+		manager = new MobileControlManager(this);
+	}
+	override function destroy()
+	{
+		if (manager != null) manager.destroy();
+		super.destroy();
 	}
 	override function create() {
 		super.create();
-		/* Manager Setup */
-		manager = new MobileControlManager();
-		add(manager);
 
 		/* MobilePad Setup */
 		manager.addMobilePad('Test', 'Test');

@@ -14,6 +14,19 @@ import sys.FileSystem;
 
 using StringTools;
 class Util {
+	inline public static function colorFromString_FL(color:String):Int {
+		var hideChars = ~/[\t\n\r]/g;
+		var cleanColor = hideChars.replace(color, "").trim();
+
+		if (cleanColor.startsWith("#")) {
+			cleanColor = cleanColor.substring(1);
+		} else if (cleanColor.startsWith("0x"))
+			cleanColor = cleanColor.substring(cleanColor.length - 6);
+
+		var colorNum = Std.parseInt("0x" + cleanColor);
+		return colorNum != null ? colorNum : 0xFFFFFF; 
+	}
+
 	inline public static function colorFromString(color:String):FlxColor
 	{
 		var hideChars = ~/[\t\n\r]/;
