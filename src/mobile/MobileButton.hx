@@ -77,6 +77,7 @@ class TypedMobileButton<T:FlxSprite> extends FlxSprite implements IFlxInput
 	public var allowSwiping:Bool = true;
 	public var multiTouch:Bool = false;
 	public var maxInputMovement:Float = Math.POSITIVE_INFINITY;
+	public var clickable:Bool = true;
 
 	public var onUp(default, null):MobileButtonEvent;
 	public var onDown(default, null):MobileButtonEvent;
@@ -230,6 +231,8 @@ class TypedMobileButton<T:FlxSprite> extends FlxSprite implements IFlxInput
 	#if mobile_controls_allow_mouse_clicks
 	function checkMouseOverlap():Bool
 	{
+		if (!clickable) return false;
+
 		for (camera in cameras) {
 			final worldPos:FlxPoint = FlxG.mouse.getWorldPosition(camera, _point);
 			if (isPointInDeadZone(worldPos, camera)) continue;
@@ -245,6 +248,8 @@ class TypedMobileButton<T:FlxSprite> extends FlxSprite implements IFlxInput
 
 	function checkTouchOverlap():Bool
 	{
+		if (!clickable) return false;
+
 		for (camera in cameras) {
 			for (touch in FlxG.touches.list) {
 				final worldPos:FlxPoint = touch.getWorldPosition(camera, _point);
